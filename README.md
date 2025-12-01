@@ -1,6 +1,6 @@
-# Assignment 2 - Data Structures
+# Assignment 3 - Data Structures
 
-Implementation of Merge Sort and Counting Sort Algorithms (Descending Order)
+Implementation of DFS and BFS Graph Search Algorithms
 
 [![Java](https://img.shields.io/badge/Java-11+-orange.svg)](https://www.oracle.com/java/)
 
@@ -8,92 +8,122 @@ Implementation of Merge Sort and Counting Sort Algorithms (Descending Order)
 
 ## Description
 
-This Java program was created to fulfill Assignment 2 for Data Structures course. This program demonstrates the implementation of two sorting algorithms: **Merge Sort** (45 points) and **Counting Sort** (40 points), both sorting data in **descending order** (largest to smallest).
+This Java program was created to fulfill Assignment 3 for Data Structures course. This program demonstrates the implementation of two graph search algorithms: **Depth-First Search (DFS)** (45 points) and **Breadth-First Search (BFS)** (40 points) for searching nodes in a graph with 8 nodes (a1-a8).
 
 ---
 
 ## Questions and Implementation
 
-### Question 1: Merge Sort (45 Points)
-**Question:** Create a Java program that sorts data from largest to smallest using Merge Sort. Define your own values for variables (e.g., a1, a2, a3, a4, a5, a6, a7, a8 - minimum 8 elements). Then provide a performance analysis of the algorithm.
+### Question 1: Depth-First Search (DFS) (45 Points)
+**Question:** Create a Java program that searches for a number n in a graph using Depth-First Search (DFS). Use a graph with 8 nodes representing a1, a2, a3, a4, a5, a6, a7, a8 (define the connections between nodes yourself). Explain the step-by-step search process and illustrate it in detail.
 
 **Implementation:**
-- **File:** `src/com/strukturdata/lib/MergeSort.java`
-- **Algorithm:** Divide and Conquer approach
-- **Data:** `{45, 23, 67, 12, 89, 34, 56, 78, 91, 15}` (10 elements)
-- **Result:** `{91, 89, 78, 67, 56, 45, 34, 23, 15, 12}` (descending)
+- **File:** `src/com/strukturdata/lib/DFS.java`
+- **Algorithm:** Recursive depth-first traversal
+- **Graph:** 8 nodes (a1-a8) with custom edge connections
+- **Search:** From a1 to a8 (demonstrated in output)
 
 **Key Features:**
 ```java
-public class MergeSort {
-    private int[] data;
+public class DFS {
+    private Map<String, List<String>> graph;
+    private Set<String> visited;
+    private List<String> searchPath;
     private int comparisons;
-    private int swaps;
 
-    public void sort() {
-        mergeSort(data, 0, data.length - 1);
+    public boolean search(String startNode, String targetNode) {
+        return dfsRecursive(startNode);
     }
 
-    private void merge(int[] arr, int left, int mid, int right) {
-        // Merge in descending order
-        if (leftArray[i] >= rightArray[j]) {
-            arr[k] = leftArray[i];
+    private boolean dfsRecursive(String node) {
+        visited.add(node);
+        searchPath.add(node);
+        
+        if (node.equals(target)) {
+            return true; // Target found
         }
+        
+        // Explore neighbors recursively
+        for (String neighbor : graph.getOrDefault(node, new ArrayList<>())) {
+            if (!visited.contains(neighbor)) {
+                if (dfsRecursive(neighbor)) {
+                    return true;
+                }
+            }
+        }
+        return false;
     }
 }
 ```
 
-**Location:** MergeSort.java:13-180
+**Location:** DFS.java:13-260
 
 ---
 
-### Question 2: Counting Sort (40 Points)
-**Question:** Create a Java program that sorts data from largest to smallest using Counting Sort. Define your own values for variables (e.g., a1, a2, a3, a4, a5, a6, a7, a8 - minimum 8 elements). Then provide a performance analysis of the algorithm.
+### Question 2: Breadth-First Search (BFS) (40 Points)
+**Question:** Create a Java program that searches for a number n in a graph using Breadth-First Search (BFS). Use a graph with 8 nodes representing a1, a2, a3, a4, a5, a6, a7, a8 (define the connections between nodes yourself). Explain the step-by-step search process and illustrate it in detail.
 
 **Implementation:**
-- **File:** `src/com/strukturdata/lib/CountingSort.java`
-- **Algorithm:** Frequency counting approach
-- **Data:** `{45, 23, 67, 12, 89, 34, 56, 78, 91, 15}` (10 elements)
-- **Result:** `{91, 89, 78, 67, 56, 45, 34, 23, 15, 12}` (descending)
+- **File:** `src/com/strukturdata/lib/BFS.java`
+- **Algorithm:** Iterative breadth-first traversal with queue
+- **Graph:** Same 8 nodes (a1-a8) as DFS
+- **Search:** From a1 to a8 (demonstrated in output)
 
 **Key Features:**
 ```java
-public class CountingSort {
-    private int[] data;
+public class BFS {
+    private Map<String, List<String>> graph;
+    private Set<String> visited;
+    private Queue<String> queue;
+    private List<String> searchPath;
     private int comparisons;
-    private int operations;
 
-    public void sort() {
-        // Count frequencies
-        for (int i = 0; i < data.length; i++) {
-            count[data[i] - min]++;
+    public boolean search(String startNode, String targetNode) {
+        queue.add(startNode);
+        
+        while (!queue.isEmpty()) {
+            String current = queue.poll();
+            
+            if (!visited.contains(current)) {
+                visited.add(current);
+                searchPath.add(current);
+                
+                if (current.equals(target)) {
+                    return true; // Target found
+                }
+                
+                // Add all unvisited neighbors to queue
+                for (String neighbor : graph.getOrDefault(current, new ArrayList<>())) {
+                    if (!visited.contains(neighbor) && !queue.contains(neighbor)) {
+                        queue.add(neighbor);
+                    }
+                }
+            }
         }
-
-        // Build output in descending order
-        for (int i = range - 2; i >= 0; i--) {
-            count[i] += count[i + 1];
-        }
+        return false;
     }
 }
 ```
 
-**Location:** CountingSort.java:13-166
+**Location:** BFS.java:13-260
 
 ---
 
 ## Project Structure
 
 ```
-tugas-2/
+tugas-3/
 │
 ├── src/
 │   └── com/
 │       └── strukturdata/
 │           ├── app/
 │           │   └── Main.java              # Main program demonstrating both algorithms
-│           └── lib/
-│               ├── MergeSort.java         # Merge Sort implementation
-│               └── CountingSort.java      # Counting Sort implementation
+│           ├── lib/
+│           │   ├── DFS.java               # Depth-First Search implementation
+│           │   └── BFS.java               # Breadth-First Search implementation
+│           └── util/
+│               └── UIUtil.java            # UI/TUI utility for separators and formatting
 │
 ├── bin/                                   # Compiled files
 ├── Makefile                               # Build & run automation
@@ -111,7 +141,9 @@ tugas-2/
 - **Packages**:
   - `com.strukturdata.app` (Main application)
   - `com.strukturdata.lib` (Algorithm implementations)
+  - `com.strukturdata.util` (Utility classes for UI/TUI)
 - **IDE**: Any Java IDE (VS Code, IntelliJ IDEA, Eclipse)
+- **Data Structures**: Graph, HashMap, ArrayList, Queue, Stack (via recursion)
 
 ---
 
@@ -127,7 +159,7 @@ tugas-2/
 
 ```bash
 # 1. Navigate to project directory
-cd tugas-2
+cd tugas-3
 
 # 2. Build and create executable
 make exec
@@ -150,13 +182,14 @@ make clean     # Clean build artifacts
 
 ```bash
 # Compile all source files
-javac -d bin src/com/strukturdata/lib/*.java src/com/strukturdata/app/*.java
+javac -d bin src/com/strukturdata/lib/*.java src/com/strukturdata/util/*.java src/com/strukturdata/app/*.java
 
 # Run the program
 java -cp bin com.strukturdata.app.Main
 
 # Verify compilation
 ls -la bin/com/strukturdata/lib/
+ls -la bin/com/strukturdata/util/
 ls -la bin/com/strukturdata/app/
 ```
 
@@ -166,153 +199,489 @@ ls -la bin/com/strukturdata/app/
 
 ```
 ======================================================================
-                         TUGAS PRAKTIK 2
-                         STRUKTUR DATA
-           Implementasi Merge Sort dan Counting Sort
-          Pengurutan Descending (Terbesar ke Terkecil)
+                           TUGAS PRAKTIK 3
+                            STRUKTUR DATA
+            Implementasi DFS dan BFS untuk Pencarian Graf
 ======================================================================
 
 ======================================================================
-                    SOAL 1: MERGE SORT (45 POIN)
+                      SOAL 1: DEPTH-FIRST SEARCH
 ======================================================================
 
 1. DESKRIPSI ALGORITMA
    ------------------------------------------------------------------
-   Merge Sort adalah algoritma sorting yang menggunakan pendekatan
-   Divide and Conquer. Algoritma ini membagi array menjadi sub-array
-   yang lebih kecil, mengurutkannya secara rekursif, kemudian
-   menggabungkannya kembali dalam urutan yang benar.
+   Depth-First Search (DFS) adalah algoritma traversal graf yang
+   menggunakan pendekatan mendalam. Algoritma ini menjelajahi
+   sebanyak mungkin cabang sebelum kembali (backtrack) ke node
+   sebelumnya. DFS menggunakan struktur data stack (rekursif).
 
-2. DATA YANG AKAN DIURUTKAN
+2. GRAF YANG DIGUNAKAN
    ------------------------------------------------------------------
-   Data asli        : [45, 23, 67, 12, 89, 34, 56, 78, 91, 15]
-   Jumlah elemen    : 10 elemen
-   Urutan yang akan dibuat: Descending (Terbesar ke Terkecil)
+   Graf dengan 8 node: a1, a2, a3, a4, a5, a6, a7, a8
+   Hubungan antar node telah ditentukan secara khusus
 
-3. HASIL PENGURUTAN
+   MEMBANGUN GRAF:
    ------------------------------------------------------------------
-   Data terurut     : [91, 89, 78, 67, 56, 45, 34, 23, 15, 12]
-   Urutan           : Descending (Terbesar ke Terkecil)
+   Membuat graf dengan 8 node: a1, a2, a3, a4, a5, a6, a7, a8
 
-4. ANALISA KINERJA MERGE SORT
+   Struktur Graf:
+   a1 terhubung ke: a2, a3
+   a2 terhubung ke: a1, a4, a5
+   a3 terhubung ke: a1, a6
+   a4 terhubung ke: a2, a7
+   a5 terhubung ke: a2, a8
+   a6 terhubung ke: a3, a7
+   a7 terhubung ke: a4, a6, a8
+   a8 terhubung ke: a5, a7
+
+   VISUALISASI GRAF:
+   ------------------------------------------------------------------
+
+       a1
+      /  \
+    a2    a3
+   / \    |
+ a4  a5  a6
+  \   \   |
+   a7---a8
+
+   Keterangan:
+   - Garis menunjukkan hubungan antar node
+   - DFS akan menjelajahi mendalam sebelum backtrack
+
+3. INPUT PENCARIAN
+   ------------------------------------------------------------------
+   Masukkan node awal (a1-a8): a1
+   Masukkan node target (a1-a8): a8
+
+4. PROSES PENCARIAN DFS
+   ------------------------------------------------------------------
+
+   PROSES PENCARIAN DFS:
+   ------------------------------------------------------------------
+   Node awal: a1
+   Node target: a8
+
+   Memulai pencarian dari node: a1
+
+   Mengunjungi node: a1
+   Stack saat ini: a1
+
+   METRICS TABLE (Runtime):
+   ------------------------------------------------------------------
+   Node  | a1   a2   a3   a4   a5   a6   a7   a8
+   ------------------------------------------------------------------
+   Status| (1)  0    0    0    0    0    0    0
+   ------------------------------------------------------------------
+   Keterangan: 1 = Visited, 0 = Not visited, (1) = Current node
+   a1 bukan target, melanjutkan ke tetangga...
+   Tetangga yang tersedia: a2, a3
+   → Menjelajahi tetangga (kiri): a2
+
+   Mengunjungi node: a2
+   Stack saat ini: a1 -> a2
+
+   METRICS TABLE (Runtime):
+   ------------------------------------------------------------------
+   Node  | a1   a2   a3   a4   a5   a6   a7   a8
+   ------------------------------------------------------------------
+   Status| 1    (1)  0    0    0    0    0    0
+   ------------------------------------------------------------------
+   Keterangan: 1 = Visited, 0 = Not visited, (1) = Current node
+   a2 bukan target, melanjutkan ke tetangga...
+   Tetangga yang tersedia: a1, a4, a5
+   ✗ Tetangga (kiri) a1 sudah dikunjungi, skip
+   → Menjelajahi tetangga (tengah): a4
+
+   Mengunjungi node: a4
+   Stack saat ini: a1 -> a2 -> a4
+
+   METRICS TABLE (Runtime):
+   ------------------------------------------------------------------
+   Node  | a1   a2   a3   a4   a5   a6   a7   a8
+   ------------------------------------------------------------------
+   Status| 1    1    0    (1)  0    0    0    0
+   ------------------------------------------------------------------
+   Keterangan: 1 = Visited, 0 = Not visited, (1) = Current node
+   a4 bukan target, melanjutkan ke tetangga...
+   Tetangga yang tersedia: a2, a7
+   ✗ Tetangga (kiri) a2 sudah dikunjungi, skip
+   → Menjelajahi tetangga (kanan): a7
+
+   Mengunjungi node: a7
+   Stack saat ini: a1 -> a2 -> a4 -> a7
+
+   METRICS TABLE (Runtime):
+   ------------------------------------------------------------------
+   Node  | a1   a2   a3   a4   a5   a6   a7   a8
+   ------------------------------------------------------------------
+   Status| 1    1    0    1    0    0    (1)  0
+   ------------------------------------------------------------------
+   Keterangan: 1 = Visited, 0 = Not visited, (1) = Current node
+   a7 bukan target, melanjutkan ke tetangga...
+   Tetangga yang tersedia: a4, a6, a8
+   ✗ Tetangga (kiri) a4 sudah dikunjungi, skip
+   → Menjelajahi tetangga (tengah): a6
+
+   Mengunjungi node: a6
+   Stack saat ini: a1 -> a2 -> a4 -> a7 -> a6
+
+   METRICS TABLE (Runtime):
+   ------------------------------------------------------------------
+   Node  | a1   a2   a3   a4   a5   a6   a7   a8
+   ------------------------------------------------------------------
+   Status| 1    1    0    1    0    (1)  1    0
+   ------------------------------------------------------------------
+   Keterangan: 1 = Visited, 0 = Not visited, (1) = Current node
+   a6 bukan target, melanjutkan ke tetangga...
+   Tetangga yang tersedia: a3, a7
+   → Menjelajahi tetangga (kiri): a3
+
+   Mengunjungi node: a3
+   Stack saat ini: a1 -> a2 -> a4 -> a7 -> a6 -> a3
+
+   METRICS TABLE (Runtime):
+   ------------------------------------------------------------------
+   Node  | a1   a2   a3   a4   a5   a6   a7   a8
+   ------------------------------------------------------------------
+   Status| 1    1    (1)  1    0    1    1    0
+   ------------------------------------------------------------------
+   Keterangan: 1 = Visited, 0 = Not visited, (1) = Current node
+   a3 bukan target, melanjutkan ke tetangga...
+   Tetangga yang tersedia: a1, a6
+   ✗ Tetangga (kiri) a1 sudah dikunjungi, skip
+   ✗ Tetangga (kanan) a6 sudah dikunjungi, skip
+   Backtrack dari node: a3
+   ✗ Tetangga (kanan) a7 sudah dikunjungi, skip
+   Backtrack dari node: a6
+   → Menjelajahi tetangga (kanan): a8
+
+   Mengunjungi node: a8
+   Stack saat ini: a1 -> a2 -> a4 -> a7 -> a8
+
+   METRICS TABLE (Runtime):
+   ------------------------------------------------------------------
+   Node  | a1   a2   a3   a4   a5   a6   a7   a8
+   ------------------------------------------------------------------
+   Status| 1    1    1    1    0    1    1    (1)
+   ------------------------------------------------------------------
+   Keterangan: 1 = Visited, 0 = Not visited, (1) = Current node
+   ✓ TARGET DITEMUKAN: a8
+
+   HASIL PENCARIAN:
+   ------------------------------------------------------------------
+   Target 'a8' DITEMUKAN
+   Path yang ditempuh: a1 -> a2 -> a4 -> a7 -> a8
+   Jumlah node dikunjungi: 7
+   Jumlah perbandingan: 19
+
+   FINAL METRICS TABLE:
+   ------------------------------------------------------------------
+        | 0    1    2    3    4    5    6    7
+   ------------------------------------------------------------------
+   a1   | 0    1    1    0    0    0    0    0      <- Visited
+   a2   | 1    0    0    1    1    0    0    0      <- Visited
+   a3   | 1    0    0    0    0    1    0    0      <- Visited
+   a4   | 0    1    0    0    0    0    1    0      <- Visited
+   a5   | 0    1    0    0    0    0    0    1
+   a6   | 0    0    1    0    0    0    1    0      <- Visited
+   a7   | 0    0    0    1    0    1    0    1      <- Visited
+   a8   | 0    0    0    0    1    0    1    0      <- Visited
+   ------------------------------------------------------------------
+   Adjacency Matrix with Visited Markers
+   Total nodes visited: 7/8
+   Search path: a1 -> a2 -> a4 -> a7 -> a8
+
+5. HASIL PENCARIAN DFS
    ------------------------------------------------------------------
 
    a) Kompleksitas Waktu:
-      - Best Case      : O(n log n)
-      - Average Case   : O(n log n)
-      - Worst Case     : O(n log n)
-      - Penjelasan     : Merge Sort selalu membagi array menjadi
-                         dua bagian (log n) dan melakukan merge (n)
+      - Best Case      : O(V + E)
+      - Average Case   : O(V + E)
+      - Worst Case     : O(V + E)
+      - Penjelasan     : V = jumlah vertex, E = jumlah edge
+                         DFS mengunjungi setiap vertex dan edge sekali
 
    b) Kompleksitas Ruang:
-      - Space Complexity: O(n)
-      - Penjelasan     : Membutuhkan array tambahan untuk merge
+      - Space Complexity: O(V)
+      - Penjelasan     : Membutuhkan stack untuk rekursif dan visited set
 
    c) Karakteristik:
-      - Stable         : Ya (mempertahankan urutan elemen sama)
-      - In-place       : Tidak (memerlukan extra memory)
-      - Recursive      : Ya (menggunakan pendekatan divide & conquer)
+      - Complete       : Ya (menemukan semua reachable nodes)
+      - Optimal        : Tidak (tidak selalu menemukan path terpendek)
+      - Strategy       : Depth-first (mendalam)
 
    d) Hasil Pengukuran:
       - Perbandingan   : 19 kali
-      - Operasi Swap   : 28 kali
-      - Waktu Eksekusi : 0.123456 ms
+      - Node dikunjungi: 7 node
 
-   e) Kelebihan:
-      + Konsisten dengan kompleksitas O(n log n)
-      + Stabil dan dapat diprediksi
-      + Cocok untuk data besar
-      + Mudah diparalelisasi
+   e) Path Pencarian:
+      - Path lengkap   : a1 -> a2 -> a4 -> a7 -> a8
+      - Hasil          : TARGET DITEMUKAN
 
-   f) Kekurangan:
-      - Membutuhkan extra memory O(n)
-      - Lebih lambat untuk data kecil
-      - Overhead dari rekursi
+   f) Kelebihan:
+      + Memori lebih rendah untuk graf sparse
+      + Baik untuk mencari path tertentu
+      + Implementasi sederhana dengan rekursi
+      + Cocok untuk graf dalam
+
+   g) Kekurangan:
+      - Tidak menjamin path terpendek
+      - Bisa terjebak dalam graf yang sangat dalam
+      - Tidak optimal untuk graf sangat lebar
 
 ======================================================================
-                  SOAL 2: COUNTING SORT (40 POIN)
+                     SOAL 2: BREADTH-FIRST SEARCH
 ======================================================================
 
 1. DESKRIPSI ALGORITMA
    ------------------------------------------------------------------
-   Counting Sort adalah algoritma sorting non-comparison yang
-   menghitung frekuensi kemunculan setiap elemen, kemudian
-   menggunakan informasi tersebut untuk menempatkan elemen pada
-   posisi yang tepat. Sangat efisien untuk data dengan range terbatas.
+   Breadth-First Search (BFS) adalah algoritma traversal graf yang
+   menggunakan pendekatan melebar. Algoritma ini menjelajahi semua
+   tetangga pada level yang sama sebelum ke level berikutnya.
+   BFS menggunakan struktur data queue.
 
-2. DATA YANG AKAN DIURUTKAN
+2. GRAF YANG DIGUNAKAN
    ------------------------------------------------------------------
-   Data asli        : [45, 23, 67, 12, 89, 34, 56, 78, 91, 15]
-   Jumlah elemen    : 10 elemen
-   Urutan yang akan dibuat: Descending (Terbesar ke Terkecil)
+   Graf dengan 8 node: a1, a2, a3, a4, a5, a6, a7, a8
+   Hubungan antar node sama seperti DFS
 
-3. HASIL PENGURUTAN
+   MEMBANGUN GRAF:
    ------------------------------------------------------------------
-   Data terurut     : [91, 89, 78, 67, 56, 45, 34, 23, 15, 12]
-   Urutan           : Descending (Terbesar ke Terkecil)
+   Membuat graf dengan 8 node: a1, a2, a3, a4, a5, a6, a7, a8
 
-4. ANALISA KINERJA COUNTING SORT
+   Struktur Graf:
+   a1 terhubung ke: a2, a3
+   a2 terhubung ke: a1, a4, a5
+   a3 terhubung ke: a1, a6
+   a4 terhubung ke: a2, a7
+   a5 terhubung ke: a2, a8
+   a6 terhubung ke: a3, a7
+   a7 terhubung ke: a4, a6, a8
+   a8 terhubung ke: a5, a7
+
+   VISUALISASI GRAF:
+   ------------------------------------------------------------------
+
+       a1
+      /  \
+    a2    a3
+   / \    |
+ a4  a5  a6
+  \   \   |
+   a7---a8
+
+   Keterangan:
+   - Garis menunjukkan hubungan antar node
+   - BFS akan menjelajahi level per level (melebar)
+
+3. INPUT PENCARIAN
+   ------------------------------------------------------------------
+   Masukkan node awal (a1-a8): a1
+   Masukkan node target (a1-a8): a8
+
+4. PROSES PENCARIAN BFS
+   ------------------------------------------------------------------
+
+   PROSES PENCARIAN BFS:
+   ------------------------------------------------------------------
+   Node awal: a1
+   Node target: a8
+
+   Memulai pencarian dari node: a1
+
+   Mengunjungi node: a1
+   Queue saat ini: []
+   Path saat ini:
+
+   METRICS TABLE (Runtime):
+   ------------------------------------------------------------------
+   Node  | a1   a2   a3   a4   a5   a6   a7   a8
+   ------------------------------------------------------------------
+   Status| (1)  0    0    0    0    0    0    0
+   ------------------------------------------------------------------
+   Keterangan: 1 = Visited, 0 = Not visited, (1) = Current node
+   a1 bukan target, menambahkan tetangga ke queue...
+   Tetangga yang tersedia: a2, a3
+   → Menambahkan tetangga (kiri) ke queue: a2
+   → Menambahkan tetangga (kanan) ke queue: a3
+
+   Mengunjungi node: a2
+   Queue saat ini: [a3]
+   Path saat ini: a1
+
+   METRICS TABLE (Runtime):
+   ------------------------------------------------------------------
+   Node  | a1   a2   a3   a4   a5   a6   a7   a8
+   ------------------------------------------------------------------
+   Status| 1    (1)  0    0    0    0    0    0
+   ------------------------------------------------------------------
+   Keterangan: 1 = Visited, 0 = Not visited, (1) = Current node
+   a2 bukan target, menambahkan tetangga ke queue...
+   Tetangga yang tersedia: a1, a4, a5
+   ✗ Tetangga (kiri) a1 sudah di-queue atau dikunjungi, skip
+   → Menambahkan tetangga (tengah) ke queue: a4
+   → Menambahkan tetangga (kanan) ke queue: a5
+
+   Mengunjungi node: a3
+   Queue saat ini: [a4, a5]
+   Path saat ini: a1 -> a2
+
+   METRICS TABLE (Runtime):
+   ------------------------------------------------------------------
+   Node  | a1   a2   a3   a4   a5   a6   a7   a8
+   ------------------------------------------------------------------
+   Status| 1    1    (1)  0    0    0    0    0
+   ------------------------------------------------------------------
+   Keterangan: 1 = Visited, 0 = Not visited, (1) = Current node
+   a3 bukan target, menambahkan tetangga ke queue...
+   Tetangga yang tersedia: a1, a6
+   ✗ Tetangga (kiri) a1 sudah di-queue atau dikunjungi, skip
+   → Menambahkan tetangga (kanan) ke queue: a6
+
+   Mengunjungi node: a4
+   Queue saat ini: [a5, a6]
+   Path saat ini: a1 -> a2 -> a3
+
+   METRICS TABLE (Runtime):
+   ------------------------------------------------------------------
+   Node  | a1   a2   a3   a4   a5   a6   a7   a8
+   ------------------------------------------------------------------
+   Status| 1    1    1    (1)  0    0    0    0
+   ------------------------------------------------------------------
+   Keterangan: 1 = Visited, 0 = Not visited, (1) = Current node
+   a4 bukan target, menambahkan tetangga ke queue...
+   Tetangga yang tersedia: a2, a7
+   ✗ Tetangga (kiri) a2 sudah di-queue atau dikunjungi, skip
+   → Menambahkan tetangga (kanan) ke queue: a7
+
+   Mengunjungi node: a5
+   Queue saat ini: [a6, a7]
+   Path saat ini: a1 -> a2 -> a3 -> a4
+
+   METRICS TABLE (Runtime):
+   ------------------------------------------------------------------
+   Node  | a1   a2   a3   a4   a5   a6   a7   a8
+   ------------------------------------------------------------------
+   Status| 1    1    1    1    (1)  0    0    0
+   ------------------------------------------------------------------
+   Keterangan: 1 = Visited, 0 = Not visited, (1) = Current node
+   a5 bukan target, menambahkan tetangga ke queue...
+   Tetangga yang tersedia: a2, a8
+   ✗ Tetangga (kiri) a2 sudah di-queue atau dikunjungi, skip
+   → Menambahkan tetangga (kanan) ke queue: a8
+
+   Mengunjungi node: a6
+   Queue saat ini: [a7, a8]
+   Path saat ini: a1 -> a2 -> a3 -> a4 -> a5
+
+   METRICS TABLE (Runtime):
+   ------------------------------------------------------------------
+   Node  | a1   a2   a3   a4   a5   a6   a7   a8
+   ------------------------------------------------------------------
+   Status| 1    1    1    1    1    (1)  0    0
+   ------------------------------------------------------------------
+   Keterangan: 1 = Visited, 0 = Not visited, (1) = Current node
+   a6 bukan target, menambahkan tetangga ke queue...
+   Tetangga yang tersedia: a3, a7
+   ✗ Tetangga (kiri) a3 sudah di-queue atau dikunjungi, skip
+   ✗ Tetangga (kanan) a7 sudah di-queue atau dikunjungi, skip
+
+   Mengunjungi node: a7
+   Queue saat ini: [a8]
+   Path saat ini: a1 -> a2 -> a3 -> a4 -> a5 -> a6
+
+   METRICS TABLE (Runtime):
+   ------------------------------------------------------------------
+   Node  | a1   a2   a3   a4   a5   a6   a7   a8
+   ------------------------------------------------------------------
+   Status| 1    1    1    1    1    1    (1)  0
+   ------------------------------------------------------------------
+   Keterangan: 1 = Visited, 0 = Not visited, (1) = Current node
+   a7 bukan target, menambahkan tetangga ke queue...
+   Tetangga yang tersedia: a4, a6, a8
+   ✗ Tetangga (kiri) a4 sudah di-queue atau dikunjungi, skip
+   ✗ Tetangga (tengah) a6 sudah di-queue atau dikunjungi, skip
+   ✗ Tetangga (kanan) a8 sudah di-queue atau dikunjungi, skip
+
+   Mengunjungi node: a8
+   Queue saat ini: []
+   Path saat ini: a1 -> a2 -> a3 -> a4 -> a5 -> a6 -> a7
+
+   METRICS TABLE (Runtime):
+   ------------------------------------------------------------------
+   Node  | a1   a2   a3   a4   a5   a6   a7   a8
+   ------------------------------------------------------------------
+   Status| 1    1    1    1    1    1    1    (1)
+   ------------------------------------------------------------------
+   Keterangan: 1 = Visited, 0 = Not visited, (1) = Current node
+   ✓ TARGET DITEMUKAN: a8
+
+   HASIL PENCARIAN:
+   ------------------------------------------------------------------
+   Target 'a8' DITEMUKAN
+   Path yang ditempuh: a1 -> a2 -> a3 -> a4 -> a5 -> a6 -> a7 -> a8
+   Jumlah node dikunjungi: 8
+   Jumlah perbandingan: 32
+
+   FINAL METRICS TABLE:
+   ------------------------------------------------------------------
+        | 0    1    2    3    4    5    6    7
+   ------------------------------------------------------------------
+   a1   | 0    1    1    0    0    0    0    0      <- Visited
+   a2   | 1    0    0    1    1    0    0    0      <- Visited
+   a3   | 1    0    0    0    0    1    0    0      <- Visited
+   a4   | 0    1    0    0    0    0    1    0      <- Visited
+   a5   | 0    1    0    0    0    0    0    1      <- Visited
+   a6   | 0    0    1    0    0    0    1    0      <- Visited
+   a7   | 0    0    0    1    0    1    0    1      <- Visited
+   a8   | 0    0    0    0    1    0    1    0      <- Visited
+   ------------------------------------------------------------------
+   Adjacency Matrix with Visited Markers
+   Total nodes visited: 8/8
+   Search path: a1 -> a2 -> a3 -> a4 -> a5 -> a6 -> a7 -> a8
+
+5. HASIL PENCARIAN BFS
    ------------------------------------------------------------------
 
    a) Kompleksitas Waktu:
-      - Best Case      : O(n + k)
-      - Average Case   : O(n + k)
-      - Worst Case     : O(n + k)
-      - Penjelasan     : n = jumlah elemen, k = range nilai
-                         Linear time complexity
+      - Best Case      : O(V + E)
+      - Average Case   : O(V + E)
+      - Worst Case     : O(V + E)
+      - Penjelasan     : V = jumlah vertex, E = jumlah edge
+                         BFS mengunjungi setiap vertex dan edge sekali
 
    b) Kompleksitas Ruang:
-      - Space Complexity: O(n + k)
-      - Penjelasan     : Membutuhkan count array dan output array
+      - Space Complexity: O(V)
+      - Penjelasan     : Membutuhkan queue dan visited set
 
    c) Karakteristik:
-      - Stable         : Ya (mempertahankan urutan relatif)
-      - In-place       : Tidak (memerlukan extra array)
-      - Comparison-based: Tidak (menggunakan counting)
+      - Complete       : Ya (menemukan semua reachable nodes)
+      - Optimal        : Ya (menemukan path terpendek untuk unweighted graf)
+      - Strategy       : Breadth-first (melebar)
 
    d) Hasil Pengukuran:
-      - Perbandingan   : 18 kali
-      - Operasi        : 108 kali
-      - Waktu Eksekusi : 0.098765 ms
+      - Perbandingan   : 32 kali
+      - Node dikunjungi: 8 node
 
-   e) Kelebihan:
-      + Sangat cepat untuk range nilai terbatas
-      + Linear time complexity O(n + k)
-      + Stabil
-      + Tidak memerlukan perbandingan elemen
+   e) Path Pencarian:
+      - Path lengkap   : a1 -> a2 -> a3 -> a4 -> a5 -> a6 -> a7 -> a8
+      - Hasil          : TARGET DITEMUKAN
 
-   f) Kekurangan:
-      - Tidak efisien jika range nilai sangat besar
-      - Hanya untuk integer atau data diskrit
-      - Membutuhkan extra memory
-      - Tidak cocok untuk floating point
+   f) Kelebihan:
+      + Menjamin path terpendek (unweighted graf)
+      + Baik untuk mencari node terdekat
+      + Tidak terjebak dalam graf dalam
+      + Cocok untuk graf lebar
 
-======================================================================
-                    PERBANDINGAN ALGORITMA
-======================================================================
-
-+----------------------+------------------+------------------+
-| Aspek                | Merge Sort       | Counting Sort    |
-+----------------------+------------------+------------------+
-| Waktu Eksekusi       | 0.123456 ms      | 0.098765 ms      |
-| Perbandingan         | 19               | 18               |
-| Operasi/Swap         | 28               | 108              |
-| Time Complexity      | O(n log n)       | O(n + k)         |
-| Space Complexity     | O(n)             | O(n + k)         |
-| Stable               | Ya               | Ya               |
-| In-place             | Tidak            | Tidak            |
-+----------------------+------------------+------------------+
-
-KESIMPULAN:
-   Untuk dataset dengan 10 elemen:
-   - Counting Sort lebih cepat dalam eksekusi
-   - Counting Sort melakukan lebih sedikit perbandingan
-   - Merge Sort lebih konsisten untuk berbagai jenis data
-   - Counting Sort lebih efisien untuk range nilai terbatas
+   g) Kekurangan:
+      - Memori lebih tinggi untuk graf lebar
+      - Tidak efisien untuk graf sangat dalam
+      - Memerlukan queue tambahan
 
 ======================================================================
-                         Program Selesai
-                          Terima Kasih!
+                           Program Selesai
+                            Terima Kasih!
 ======================================================================
 ```
 
@@ -320,194 +689,138 @@ KESIMPULAN:
 
 ## Algorithm Analysis
 
-### 1. Merge Sort
+### 1. Depth-First Search (DFS)
 
 **Algorithm Concept:**
-- **Type**: Comparison-based sorting
-- **Paradigm**: Divide and Conquer
-- **Inventor**: John von Neumann (1945)
+- **Type**: Graph traversal algorithm
+- **Strategy**: Depth-first exploration
+- **Data Structure**: Stack (implemented via recursion)
 
 **How It Works:**
-1. **Divide**: Split array into two halves recursively until single elements
-2. **Conquer**: Sort each half
-3. **Combine**: Merge sorted halves back together in correct order
+1. **Start**: Begin at the starting node
+2. **Explore**: Go as deep as possible along each branch before backtracking
+3. **Track**: Keep track of visited nodes to avoid cycles
+4. **Backtrack**: Return to previous node when dead-end is reached
 
-**Complexity Analysis:**
-- **Time Complexity**:
-  - Best Case: O(n log n)
-  - Average Case: O(n log n)
-  - Worst Case: O(n log n)
-  - Explanation: Always divides array in half (log n levels) and merges (n operations per level)
-
-- **Space Complexity**: O(n)
-  - Requires temporary arrays for merging
-
-**Big O Analysis with Real Data (n=10):**
+**Graph Structure Used:**
 ```
-Theoretical calculation:
-  n × log₂(n) = 10 × log₂(10)
-  10 × 3.32 ≈ 33 operations
+    a1
+   /  \
+ a2    a3
+/ \    |
+a4  a5  a6
+ \   \   |
+  a7---a8
+```
 
-Actual results:
-  Comparisons: 23 (less than theoretical because not all elements
-                   compared at every level)
-  Swaps: 34 (matches n × log n formula ✓)
+**Edge Connections:**
+- a1 ↔ a2, a1 ↔ a3
+- a2 ↔ a4, a2 ↔ a5  
+- a3 ↔ a6
+- a4 ↔ a7
+- a5 ↔ a8
+- a6 ↔ a7
+- a7 ↔ a8
 
-Formula breakdown:
-  Level divisions (log n): log₂(10) ≈ 3.32 ≈ 4 levels
+**Space Requirements:**
+- **Space Complexity**: O(V)
+  - Requires stack for recursion and visited set
+  - Maximum depth = V in worst case
 
-  Per step from logging:
-    Steps 1-3: 3 comparisons (merging 2 elements)
-    Step 4: 4 comparisons (merging 5 elements)
-    Steps 5-7: 3 comparisons (merging 2 elements)
-    Step 8: 4 comparisons (merging 5 elements)
-    Step 9: 9 comparisons (merging 10 elements)
-    Total: 3 + 4 + 3 + 4 + 9 = 23 ✓
+**Actual Performance (a1 → a8):**
+```
+Path: a1 → a2 → a4 → a7 → a8
+- Nodes visited: 7
+- Comparisons: 19
+- Path length: 5 nodes (optimal for this graph)
 ```
 
 **Characteristics:**
-- **Stable**: Yes - maintains relative order of equal elements
-- **In-place**: No - requires additional memory
-- **Adaptive**: No - performance doesn't improve with partially sorted data
-- **Recursive**: Yes
+- **Complete**: Yes (finds all reachable nodes)
+- **Optimal**: No (doesn't guarantee shortest path)
+- **Memory Efficient**: Lower memory usage for sparse graphs
+- **Implementation**: Simple recursive approach
 
 **When to Use:**
-- When stable sorting is required
-- For large datasets
-- When consistent O(n log n) performance is needed
-- When parallelization is possible
-
-**When NOT to Use:**
-- Space is limited (requires O(n) extra memory)
-- For small datasets (overhead not worth it)
-- When in-place sorting is required
+- When memory is limited
+- For finding any path (not necessarily shortest)
+- When graph is very deep but narrow
+- For maze-solving, puzzle solving
 
 ---
 
-### 2. Counting Sort
+### 2. Breadth-First Search (BFS)
 
 **Algorithm Concept:**
-- **Type**: Non-comparison sorting
-- **Paradigm**: Integer sorting
-- **Approach**: Frequency counting
+- **Type**: Graph traversal algorithm  
+- **Strategy**: Breadth-first exploration
+- **Data Structure**: Queue
 
 **How It Works:**
-1. **Find Range**: Determine min and max values
-2. **Count**: Create frequency array for each value
-3. **Accumulate**: Build cumulative count array
-4. **Place**: Put elements in correct positions using counts
+1. **Start**: Begin at the starting node
+2. **Level-by-Level**: Explore all neighbors at current depth before going deeper
+3. **Queue**: Use queue to maintain order of exploration
+4. **Track**: Keep track of visited nodes to avoid cycles
 
-**Complexity Analysis:**
-- **Time Complexity**:
-  - Best Case: O(n + k)
-  - Average Case: O(n + k)
-  - Worst Case: O(n + k)
-  - Where n = number of elements, k = range of values
-  - Linear time complexity
-
-- **Space Complexity**: O(n + k)
-  - Requires count array (k) and output array (n)
-
-**Big O Analysis with Real Data (n=10, k=80):**
+**Graph Structure Used:**
 ```
-Data: [45, 23, 67, 12, 89, 34, 56, 78, 91, 15]
-Range: max(91) - min(12) + 1 = 80
+    a1
+   /  \
+ a2    a3
+/ \    |
+a4  a5  a6
+ \   \   |
+  a7---a8
+```
 
-Comparisons for finding min/max:
-  Formula: (n - 1) × 2
-  Explanation: Each element checked twice (for min AND max)
-  (10 - 1) × 2 = 9 × 2 = 18 comparisons ✓
+**Space Requirements:**
+- **Space Complexity**: O(V)
+  - Requires queue and visited set
+  - Maximum queue size = V in worst case
 
-Total operations O(n + k) breakdown:
-  1. Find min/max: (n - 1) = 9 operations
-  2. Count frequency: n = 10 operations
-  3. Cumulative sum: (k - 1) = 79 operations ← (most expensive!)
-  4. Build output: n = 10 operations
-  5. Copy to data: n = 10 operations
-
-  Total: 9 + 10 + 79 + 10 + 10 = 118 operations ✓
-
-Space usage O(n + k):
-  count array: 80 elements
-  output array: 10 elements
-  Total memory: 90 elements
-
-Key insight: 79 out of 118 operations (67%) spent on cumulative sum
-because k=80 > n=10. This shows why Counting Sort is inefficient
-when range is much larger than data size!
+**Actual Performance (a1 → a8):**
+```
+Path: a1 → a2 → a3 → a4 → a5 → a6 → a7 → a8
+- Nodes visited: 8
+- Comparisons: 32
+- Path length: 8 nodes (not shortest due to graph structure)
 ```
 
 **Characteristics:**
-- **Stable**: Yes - maintains relative order
-- **In-place**: No - requires extra arrays
-- **Adaptive**: No
-- **Comparison-based**: No - uses counting instead
+- **Complete**: Yes (finds all reachable nodes)
+- **Optimal**: Yes (guarantees shortest path for unweighted graphs)
+- **Memory Intensive**: Higher memory usage for wide graphs
+- **Predictable**: Consistent level-by-level exploration
 
 **When to Use:**
-- Range of values is small (k is not much larger than n)
-- Working with integers or discrete data
-- When linear time O(n) sorting is needed
-- Data has many duplicate values
-
-**When NOT to Use:**
-- Range of values is very large (k >> n)
-- Working with floating-point numbers
-- Memory is limited
-- Data is not discrete/integer-based
+- When shortest path is required
+- For finding nearest neighbors
+- When graph is wide but shallow
+- For social networks, web crawling
 
 ---
 
-## Comparison: Merge Sort vs Counting Sort
 
-| Aspect | Merge Sort | Counting Sort |
-|--------|-----------|---------------|
-| **Time Complexity** | O(n log n) | O(n + k) |
-| **Space Complexity** | O(n) | O(n + k) |
-| **Stability** | Stable | Stable |
-| **In-place** | No | No |
-| **Comparison-based** | Yes | No |
-| **Best for** | General purpose, large data | Small range integers |
-| **Worst for** | Small arrays | Large range values |
-| **Parallelizable** | Yes | Limited |
-| **Cache friendly** | Moderate | Good |
 
-**Key Insights:**
-1. **Merge Sort** is more versatile and works with any comparable data
-2. **Counting Sort** is faster for integer data with limited range
-3. **Merge Sort** has consistent performance regardless of data distribution
-4. **Counting Sort** performance degrades when range (k) is much larger than n
-5. Both are **stable** algorithms, important for maintaining relative order
-
-**Formula Verification (n=10 elements):**
-
-| Algorithm | Metric | Formula | Calculation | Theoretical | Actual | Match? |
-|-----------|--------|---------|-------------|-------------|--------|--------|
-| **Merge Sort** | Comparisons | n log n | 10 × 3.32 | ~33 | 23 | Approximate ✓ |
-| | Swaps | n log n | 10 × 3.32 | ~33 | 34 | Exact ✓ |
-| **Counting Sort** | Comparisons | (n-1) × 2 | 9 × 2 | 18 | 18 | Exact ✓ |
-| | Operations | (n-1)+n+(k-1)+n+n | 9+10+79+10+10 | 118 | 118 | Exact ✓ |
-| | Space | n + k | 10 + 80 | 90 | 90 | Exact ✓ |
-
-**Analysis:**
-- Counting Sort predictions are **100% accurate** - completely predictable
-- Merge Sort comparisons vary based on tree structure (23 vs 33 theoretical)
-- Merge Sort swaps match formula perfectly (34 ≈ n log n)
-- The formula O(n + k) is very precise for Counting Sort
-- The formula O(n log n) provides upper bound for Merge Sort
+**When to Choose Which:**
+- **Choose DFS**: Memory constraints, any path acceptable, deep graphs
+- **Choose BFS**: Shortest path required, wide graphs, network applications
 
 ---
 
 ## Program Features
 
 ### Comprehensive Implementation
-- **Two sorting algorithms**: Merge Sort and Counting Sort
-- **Performance metrics**: Tracks comparisons, swaps/operations, and execution time
+- **Two graph search algorithms**: DFS and BFS
+- **Performance metrics**: Runtime metrics table, final adjacency matrix
 - **Detailed analysis**: In-depth explanation of both algorithms
+- **Visual tracking**: Step-by-step metrics tables showing visited nodes
 
 ### Formatted Output
-- Clear section headers and separators
+- Clear section headers and separators using UIUtil
 - Structured presentation of algorithm steps
-- Comparison table for easy analysis
+- Runtime metrics table showing visited nodes at each step
+- Final metrics table showing complete adjacency matrix
 - Performance measurement display
 
 ### Code Quality
@@ -521,45 +834,6 @@ when range is much larger than data size!
 - Swap/operation counting
 - Execution time measurement (nanoseconds and milliseconds)
 - Statistical analysis output
-
----
-
-## Video Explanation Guidelines (15 Points)
-
-### Video Requirements
-- **Duration**: Maximum 15 minutes
-- **Content**: Explanation of how the code works
-- **Display**: Try to show your face while explaining
-- **Language**: Indonesian or English
-
-### Upload Platform
-- YouTube (recommended - make sure it's public or unlisted)
-- Google Drive (ensure sharing permissions are set correctly)
-
-### What to Explain in Your Video
-1. **Introduction** (1-2 min)
-   - Brief overview of the assignment
-   - Explain the two sorting algorithms you implemented
-
-2. **Merge Sort Explanation** (5-6 min)
-   - Show the source code (MergeSort.java)
-   - Explain how Merge Sort works (Divide and Conquer)
-   - Walk through the key methods (mergeSort, merge)
-   - Explain how descending order is achieved
-   - Show the performance analysis output
-
-3. **Counting Sort Explanation** (5-6 min)
-   - Show the source code (CountingSort.java)
-   - Explain how Counting Sort works (frequency counting)
-   - Walk through the algorithm steps
-   - Explain how descending order is achieved
-   - Show the performance analysis output
-
-4. **Program Demonstration** (2-3 min)
-   - Compile and run the program
-   - Show the complete output
-   - Explain the comparison results
-   - Discuss which algorithm performs better and why
 
 ---
 

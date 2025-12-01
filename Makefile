@@ -1,4 +1,4 @@
-# Makefile untuk Tugas Praktik 1 - Struktur Data
+# Makefile untuk Tugas Praktik 3 - Struktur Data
 # Java Compiler
 JAVAC = javac
 JAVA = java
@@ -26,7 +26,7 @@ SOURCES = $(shell find $(SRC_DIR) -name "*.java")
 # Help target - menampilkan daftar perintah yang tersedia
 help:
 	@echo "=========================================="
-	@echo "  Makefile - Tugas Struktur Data"
+	@echo "  Makefile - Tugas Praktik 3 Struktur Data"
 	@echo "=========================================="
 	@echo ""
 	@echo "Perintah yang tersedia:"
@@ -38,16 +38,17 @@ help:
 	@echo "  make help     - Tampilkan bantuan ini"
 	@echo ""
 	@echo "Struktur Proyek:"
-	@echo "  src/com/strukturdata/app/  - Source code dengan package"
+	@echo "  src/com/strukturdata/app/  - Main application"
+	@echo "  src/com/strukturdata/lib/  - Library classes (DFS, BFS)"
+	@echo "  src/com/strukturdata/util/ - Utility classes (UIUtil)"
 	@echo "  bin/                       - Compiled .class files"
 	@echo "  ./strukturdata             - Executable wrapper (setelah make exec)"
 	@echo ""
 	@echo "Program ini mendemonstrasikan:"
-	@echo "  1. Variabel Integer (StrukturBaris)"
-	@echo "  2. Variabel String (KataBaru)"
-	@echo "  3. Array 1D (empatAngka)"
-	@echo "  4. Array 2D (Angka)"
-	@echo "  5. LinkedList (listAngka)"
+	@echo "  1. Depth-First Search (DFS) - Pencarian mendalam (45 Poin)"
+	@echo "  2. Breadth-First Search (BFS) - Pencarian melebar (40 Poin)"
+	@echo "  3. Graf dengan 8 node (a1-a8)"
+	@echo "  4. Analisis perbandingan kedua algoritma"
 	@echo ""
 	@echo "=========================================="
 

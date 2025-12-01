@@ -1,265 +1,218 @@
 package com.strukturdata.app;
 
-import com.strukturdata.lib.MergeSort;
-import com.strukturdata.lib.CountingSort;
-import java.util.Arrays;
+import com.strukturdata.lib.DFS;
+import com.strukturdata.lib.BFS;
+import com.strukturdata.util.UIUtil;
+import java.util.Scanner;
 
 /**
- * Tugas Praktik 2 - Struktur Data
- * Demonstrasi algoritma Merge Sort dan Counting Sort untuk pengurutan descending
+ * Tugas Praktik 3 - Struktur Data
+ * Demonstrasi algoritma DFS dan BFS untuk pencarian dalam graf
  *
- * Soal 1: Merge Sort (45 Poin)
- * Soal 2: Counting Sort (40 Poin)
+ * Soal 1: Depth-First Search (DFS) (45 Poin)
+ * Soal 2: Breadth-First Search (BFS) (40 Poin)
  *
  * @author Hanivan Rizky S
  */
 public class Main {
 
     public static void main(String[] args) {
+        Scanner scanner = new Scanner(System.in);
+        
         // Tampilkan header
         tampilkanHeader();
 
-        // Data yang akan diurutkan (minimal 8 elemen)
-        // Menggunakan data yang bervariasi untuk menunjukkan kemampuan algoritma
-        int[] dataAsli = { 45, 23, 67, 12, 89, 34, 56, 78, 91, 15 };
+        // ============================================================
+        // SOAL 1: DEPTH-FIRST SEARCH (DFS)
+        // ============================================================
+        System.out.println();
+        UIUtil.tampilkanHeader("SOAL 1: DEPTH-FIRST SEARCH");
+
+        UIUtil.tampilkanSectionHeader(1, "DESKRIPSI ALGORITMA");
+        UIUtil.tampilkanDenganIndent("Depth-First Search (DFS) adalah algoritma traversal graf yang");
+        UIUtil.tampilkanDenganIndent("menggunakan pendekatan mendalam. Algoritma ini menjelajahi");
+        UIUtil.tampilkanDenganIndent("sebanyak mungkin cabang sebelum kembali (backtrack) ke node");
+        UIUtil.tampilkanDenganIndent("sebelumnya. DFS menggunakan struktur data stack (rekursif).");
+
+        UIUtil.tampilkanSectionHeader(2, "GRAF YANG DIGUNAKAN");
+        UIUtil.tampilkanDenganIndent("Graf dengan 8 node: a1, a2, a3, a4, a5, a6, a7, a8");
+        UIUtil.tampilkanDenganIndent("Hubungan antar node telah ditentukan secara khusus");
+
+        // Jalankan DFS
+        DFS dfs = new DFS();
+        dfs.setLogging(true);
+        dfs.buildGraph();
+        dfs.visualizeGraph();
+
+        UIUtil.tampilkanSectionHeader(3, "INPUT PENCARIAN");
+        System.out.print("   Masukkan node awal (a1-a8): ");
+        String startNodeDFS = "a1"; // Default untuk demo
+        System.out.println(startNodeDFS);
+        System.out.print("   Masukkan node target (a1-a8): ");
+        String targetNodeDFS = "a8"; // Default untuk demo
+        System.out.println(targetNodeDFS);
+
+        // Validasi input
+        if (!isValidNode(startNodeDFS) || !isValidNode(targetNodeDFS)) {
+            System.out.println("   ❌ Input tidak valid! Gunakan format a1, a2, ..., a8");
+        } else {
+            UIUtil.tampilkanSectionHeader(4, "PROSES PENCARIAN DFS");
+            boolean dfsResult = dfs.search(startNodeDFS, targetNodeDFS);
+
+            UIUtil.tampilkanSectionHeader(5, "HASIL PENCARIAN DFS");
+            tampilkanAnalisaDFS(dfs, dfsResult);
+        }
 
         // ============================================================
-        // SOAL 1: MERGE SORT
+        // SOAL 2: BREADTH-FIRST SEARCH (BFS)
         // ============================================================
-        System.out.println("\n" + "=".repeat(70));
-        System.out.println("                         SOAL 1: MERGE SORT");
-        System.out.println("=".repeat(70));
+        System.out.println();
+        UIUtil.tampilkanHeader("SOAL 2: BREADTH-FIRST SEARCH");
 
-        System.out.println("\n1. DESKRIPSI ALGORITMA");
-        System.out.println("   " + "-".repeat(66));
-        System.out.println("   Merge Sort adalah algoritma sorting yang menggunakan pendekatan");
-        System.out.println("   Divide and Conquer. Algoritma ini membagi array menjadi sub-array");
-        System.out.println("   yang lebih kecil, mengurutkannya secara rekursif, kemudian");
-        System.out.println("   menggabungkannya kembali dalam urutan yang benar.");
+        UIUtil.tampilkanSectionHeader(1, "DESKRIPSI ALGORITMA");
+        UIUtil.tampilkanDenganIndent("Breadth-First Search (BFS) adalah algoritma traversal graf yang");
+        UIUtil.tampilkanDenganIndent("menggunakan pendekatan melebar. Algoritma ini menjelajahi semua");
+        UIUtil.tampilkanDenganIndent("tetangga pada level yang sama sebelum ke level berikutnya.");
+        UIUtil.tampilkanDenganIndent("BFS menggunakan struktur data queue.");
 
-        System.out.println("\n2. DATA YANG AKAN DIURUTKAN");
-        System.out.println("   " + "-".repeat(66));
-        System.out.println("   Data asli        : " + Arrays.toString(dataAsli));
-        System.out.println("   Jumlah elemen    : " + dataAsli.length + " elemen");
-        System.out.println("   Urutan yang akan dibuat: Descending (Terbesar ke Terkecil)");
+        UIUtil.tampilkanSectionHeader(2, "GRAF YANG DIGUNAKAN");
+        UIUtil.tampilkanDenganIndent("Graf dengan 8 node: a1, a2, a3, a4, a5, a6, a7, a8");
+        UIUtil.tampilkanDenganIndent("Hubungan antar node sama seperti DFS");
 
-        // Jalankan Merge Sort
-        MergeSort mergeSort = new MergeSort(dataAsli);
-        mergeSort.setLogging(true); // Aktifkan logging
-        mergeSort.sort();
+        // Jalankan BFS
+        BFS bfs = new BFS();
+        bfs.setLogging(true);
+        bfs.buildGraph();
+        bfs.visualizeGraph();
 
-        System.out.println("\n3. HASIL PENGURUTAN");
-        System.out.println("   " + "-".repeat(66));
-        System.out.println("   Data terurut     : " + Arrays.toString(mergeSort.getSortedData()));
-        System.out.println("   Urutan           : Descending (Terbesar ke Terkecil)");
+        UIUtil.tampilkanSectionHeader(3, "INPUT PENCARIAN");
+        System.out.print("   Masukkan node awal (a1-a8): ");
+        String startNodeBFS = "a1"; // Default untuk demo
+        System.out.println(startNodeBFS);
+        System.out.print("   Masukkan node target (a1-a8): ");
+        String targetNodeBFS = "a8"; // Default untuk demo
+        System.out.println(targetNodeBFS);
 
-        System.out.println("\n4. ANALISA KINERJA MERGE SORT");
-        System.out.println("   " + "-".repeat(66));
-        tampilkanAnalisaMergeSort(mergeSort);
+        // Validasi input
+        if (!isValidNode(startNodeBFS) || !isValidNode(targetNodeBFS)) {
+            UIUtil.tampilkanPesanError("Input tidak valid! Gunakan format a1, a2, ..., a8");
+        } else {
+            UIUtil.tampilkanSectionHeader(4, "PROSES PENCARIAN BFS");
+            boolean bfsResult = bfs.search(startNodeBFS, targetNodeBFS);
 
-        // ============================================================
-        // SOAL 2: COUNTING SORT
-        // ============================================================
-        System.out.println("\n" + "=".repeat(70));
-        System.out.println("                       SOAL 2: COUNTING SORT");
-        System.out.println("=".repeat(70));
+            UIUtil.tampilkanSectionHeader(5, "HASIL PENCARIAN BFS");
+            tampilkanAnalisaBFS(bfs, bfsResult);
+        }
 
-        System.out.println("\n1. DESKRIPSI ALGORITMA");
-        System.out.println("   " + "-".repeat(66));
-        System.out.println("   Counting Sort adalah algoritma sorting non-comparison yang");
-        System.out.println("   menghitung frekuensi kemunculan setiap elemen, kemudian");
-        System.out.println("   menggunakan informasi tersebut untuk menempatkan elemen pada");
-        System.out.println("   posisi yang tepat. Sangat efisien untuk data dengan range terbatas.");
-
-        System.out.println("\n2. DATA YANG AKAN DIURUTKAN");
-        System.out.println("   " + "-".repeat(66));
-        System.out.println("   Data asli        : " + Arrays.toString(dataAsli));
-        System.out.println("   Jumlah elemen    : " + dataAsli.length + " elemen");
-        System.out.println("   Urutan yang akan dibuat: Descending (Terbesar ke Terkecil)");
-
-        // Jalankan Counting Sort
-        CountingSort countingSort = new CountingSort(dataAsli);
-        countingSort.setLogging(true); // Aktifkan logging
-        countingSort.sort();
-
-        System.out.println("\n3. HASIL PENGURUTAN");
-        System.out.println("   " + "-".repeat(66));
-        System.out.println("   Data terurut     : " + Arrays.toString(countingSort.getSortedData()));
-        System.out.println("   Urutan           : Descending (Terbesar ke Terkecil)");
-
-        System.out.println("\n4. ANALISA KINERJA COUNTING SORT");
-        System.out.println("   " + "-".repeat(66));
-        tampilkanAnalisaCountingSort(countingSort);
-
-        // ============================================================
-        // PERBANDINGAN KEDUA ALGORITMA
-        // ============================================================
-        System.out.println("\n" + "=".repeat(70));
-        System.out.println("                    PERBANDINGAN ALGORITMA");
-        System.out.println("=".repeat(70));
-        tampilkanPerbandingan(mergeSort, countingSort, dataAsli.length);
-
+        scanner.close();
         // Footer
         tampilkanFooter();
     }
 
     /**
-     * Menampilkan analisa kinerja Merge Sort
+     * Validasi input node
      */
-    private static void tampilkanAnalisaMergeSort(MergeSort ms) {
+    private static boolean isValidNode(String node) {
+        return node != null && node.matches("a[1-8]");
+    }
+
+    /**
+     * Menampilkan analisa kinerja DFS
+     */
+    private static void tampilkanAnalisaDFS(DFS dfs, boolean result) {
         System.out.println("\n   a) Kompleksitas Waktu:");
-        System.out.println("      - Best Case      : O(n log n)");
-        System.out.println("      - Average Case   : O(n log n)");
-        System.out.println("      - Worst Case     : O(n log n)");
-        System.out.println("      - Penjelasan     : Merge Sort selalu membagi array menjadi");
-        System.out.println("                         dua bagian (log n) dan melakukan merge (n)");
+        System.out.println("      - Best Case      : O(V + E)");
+        System.out.println("      - Average Case   : O(V + E)");
+        System.out.println("      - Worst Case     : O(V + E)");
+        System.out.println("      - Penjelasan     : V = jumlah vertex, E = jumlah edge");
+        System.out.println("                         DFS mengunjungi setiap vertex dan edge sekali");
 
         System.out.println("\n   b) Kompleksitas Ruang:");
-        System.out.println("      - Space Complexity: O(n)");
-        System.out.println("      - Penjelasan     : Membutuhkan array tambahan untuk merge");
+        System.out.println("      - Space Complexity: O(V)");
+        System.out.println("      - Penjelasan     : Membutuhkan stack untuk rekursif dan visited set");
 
         System.out.println("\n   c) Karakteristik:");
-        System.out.println("      - Stable         : Ya (mempertahankan urutan elemen sama)");
-        System.out.println("      - In-place       : Tidak (memerlukan extra memory)");
-        System.out.println("      - Recursive      : Ya (menggunakan pendekatan divide & conquer)");
+        System.out.println("      - Complete       : Ya (menemukan semua reachable nodes)");
+        System.out.println("      - Optimal        : Tidak (tidak selalu menemukan path terpendek)");
+        System.out.println("      - Strategy       : Depth-first (mendalam)");
 
         System.out.println("\n   d) Hasil Pengukuran:");
-        System.out.println("      - Perbandingan   : " + ms.getComparisons() + " kali");
-        System.out.println("      - Operasi Swap   : " + ms.getSwaps() + " kali");
-        System.out.printf("      - Waktu Eksekusi : %.6f ms%n", ms.getExecutionTimeMs());
+        System.out.println("      - Perbandingan   : " + dfs.getComparisons() + " kali");
+        System.out.println("      - Node dikunjungi: " + dfs.getVisitedNodes().size() + " node");
 
-        System.out.println("\n   e) Formula Big O (n=10):");
-        System.out.println("      - Teoritis       : n × log₂(n) = 10 × 3.32 ≈ 33 operasi");
-        System.out.println("      - Aktual Swap    : " + ms.getSwaps() + " operasi ✓ (mendekati formula)");
-        System.out.println("      - Aktual Compare : " + ms.getComparisons() + " kali");
-        System.out.println("      - Level pembagian: log₂(10) ≈ 4 level");
-        System.out.println("      - Penjelasan     : Swap match dengan n×log n, comparison");
-        System.out.println("                         bervariasi tergantung struktur tree");
+        System.out.println("\n   e) Path Pencarian:");
+        System.out.println("      - Path lengkap   : " + String.join(" -> ", dfs.getSearchPath()));
+        System.out.println("      - Hasil          : " + (result ? "TARGET DITEMUKAN" : "TARGET TIDAK DITEMUKAN"));
 
         System.out.println("\n   f) Kelebihan:");
-        System.out.println("      + Konsisten dengan kompleksitas O(n log n)");
-        System.out.println("      + Stabil dan dapat diprediksi");
-        System.out.println("      + Cocok untuk data besar");
-        System.out.println("      + Mudah diparalelisasi");
+        System.out.println("      + Memori lebih rendah untuk graf sparse");
+        System.out.println("      + Baik untuk mencari path tertentu");
+        System.out.println("      + Implementasi sederhana dengan rekursi");
+        System.out.println("      + Cocok untuk graf dalam");
 
         System.out.println("\n   g) Kekurangan:");
-        System.out.println("      - Membutuhkan extra memory O(n)");
-        System.out.println("      - Lebih lambat untuk data kecil");
-        System.out.println("      - Overhead dari rekursi");
+        System.out.println("      - Tidak menjamin path terpendek");
+        System.out.println("      - Bisa terjebak dalam graf yang sangat dalam");
+        System.out.println("      - Tidak optimal untuk graf sangat lebar");
     }
 
     /**
-     * Menampilkan analisa kinerja Counting Sort
+     * Menampilkan analisa kinerja BFS
      */
-    private static void tampilkanAnalisaCountingSort(CountingSort cs) {
+    private static void tampilkanAnalisaBFS(BFS bfs, boolean result) {
         System.out.println("\n   a) Kompleksitas Waktu:");
-        System.out.println("      - Best Case      : O(n + k)");
-        System.out.println("      - Average Case   : O(n + k)");
-        System.out.println("      - Worst Case     : O(n + k)");
-        System.out.println("      - Penjelasan     : n = jumlah elemen, k = range nilai");
-        System.out.println("                         Linear time complexity");
+        System.out.println("      - Best Case      : O(V + E)");
+        System.out.println("      - Average Case   : O(V + E)");
+        System.out.println("      - Worst Case     : O(V + E)");
+        System.out.println("      - Penjelasan     : V = jumlah vertex, E = jumlah edge");
+        System.out.println("                         BFS mengunjungi setiap vertex dan edge sekali");
 
         System.out.println("\n   b) Kompleksitas Ruang:");
-        System.out.println("      - Space Complexity: O(n + k)");
-        System.out.println("      - Penjelasan     : Membutuhkan count array dan output array");
+        System.out.println("      - Space Complexity: O(V)");
+        System.out.println("      - Penjelasan     : Membutuhkan queue dan visited set");
 
         System.out.println("\n   c) Karakteristik:");
-        System.out.println("      - Stable         : Ya (mempertahankan urutan relatif)");
-        System.out.println("      - In-place       : Tidak (memerlukan extra array)");
-        System.out.println("      - Comparison-based: Tidak (menggunakan counting)");
+        System.out.println("      - Complete       : Ya (menemukan semua reachable nodes)");
+        System.out.println("      - Optimal        : Ya (menemukan path terpendek untuk unweighted graf)");
+        System.out.println("      - Strategy       : Breadth-first (melebar)");
 
         System.out.println("\n   d) Hasil Pengukuran:");
-        System.out.println("      - Perbandingan   : " + cs.getComparisons() + " kali");
-        System.out.println("      - Operasi        : " + cs.getOperations() + " kali");
-        System.out.printf("      - Waktu Eksekusi : %.6f ms%n", cs.getExecutionTimeMs());
+        System.out.println("      - Perbandingan   : " + bfs.getComparisons() + " kali");
+        System.out.println("      - Node dikunjungi: " + bfs.getVisitedNodes().size() + " node");
 
-        System.out.println("\n   e) Formula Big O (n=10, k=80):");
-        System.out.println("      - Perbandingan   : (n-1) × 2 = 9 × 2 = 18 ✓ (exact match!)");
-        System.out.println("      - Breakdown operasi (total = " + cs.getOperations() + "):");
-        System.out.println("        • Find min/max       : (n-1) = 9 operasi");
-        System.out.println("        • Count frequency    : n = 10 operasi");
-        System.out.println("        • Cumulative sum     : (k-1) = 79 operasi ← (67% total!)");
-        System.out.println("        • Build output       : n = 10 operasi");
-        System.out.println("        • Copy to data       : n = 10 operasi");
-        System.out.println("        • Total: 9+10+79+10+10 = 118 ✓");
-        System.out.println("      - Space O(n+k)   : count(80) + output(10) = 90 elemen");
-        System.out.println("      - Insight        : 79/118 ops hanya untuk cumulative sum!");
+        System.out.println("\n   e) Path Pencarian:");
+        System.out.println("      - Path lengkap   : " + String.join(" -> ", bfs.getSearchPath()));
+        System.out.println("      - Hasil          : " + (result ? "TARGET DITEMUKAN" : "TARGET TIDAK DITEMUKAN"));
 
-        System.out.println("\n   g) Kelebihan:");
-        System.out.println("      + Sangat cepat untuk range nilai terbatas");
-        System.out.println("      + Linear time complexity O(n + k)");
-        System.out.println("      + Stabil");
-        System.out.println("      + Tidak memerlukan perbandingan elemen");
+        System.out.println("\n   f) Kelebihan:");
+        System.out.println("      + Menjamin path terpendek (unweighted graf)");
+        System.out.println("      + Baik untuk mencari node terdekat");
+        System.out.println("      + Tidak terjebak dalam graf dalam");
+        System.out.println("      + Cocok untuk graf lebar");
 
-        System.out.println("\n   h) Kekurangan:");
-        System.out.println("      - Tidak efisien jika range nilai sangat besar");
-        System.out.println("      - Hanya untuk integer atau data diskrit");
-        System.out.println("      - Membutuhkan extra memory");
-        System.out.println("      - Tidak cocok untuk floating point");
+        System.out.println("\n   g) Kekurangan:");
+        System.out.println("      - Memori lebih tinggi untuk graf lebar");
+        System.out.println("      - Tidak efisien untuk graf sangat dalam");
+        System.out.println("      - Memerlukan queue tambahan");
     }
 
-    /**
-     * Menampilkan perbandingan antara Merge Sort dan Counting Sort
-     */
-    private static void tampilkanPerbandingan(MergeSort ms, CountingSort cs, int n) {
-        System.out.println("\n+----------------------+------------------+------------------+");
-        System.out.println("| Aspek                | Merge Sort       | Counting Sort    |");
-        System.out.println("+----------------------+------------------+------------------+");
-        System.out.printf("| Waktu Eksekusi       | %.6f ms     | %.6f ms     |%n",
-                ms.getExecutionTimeMs(), cs.getExecutionTimeMs());
-        System.out.printf("| Perbandingan         | %-16d | %-16d |%n",
-                ms.getComparisons(), cs.getComparisons());
-        System.out.printf("| Operasi/Swap         | %-16d | %-16d |%n",
-                ms.getSwaps(), cs.getOperations());
-        System.out.println("| Time Complexity      | O(n log n)       | O(n + k)         |");
-        System.out.println("| Space Complexity     | O(n)             | O(n + k)         |");
-        System.out.println("| Stable               | Ya               | Ya               |");
-        System.out.println("| In-place             | Tidak            | Tidak            |");
-        System.out.println("+----------------------+------------------+------------------+");
 
-        System.out.println("\nKESIMPULAN:");
-        System.out.println("   Untuk dataset dengan " + n + " elemen:");
-        if (ms.getExecutionTimeMs() < cs.getExecutionTimeMs()) {
-            System.out.println("   - Merge Sort lebih cepat dalam eksekusi");
-        } else {
-            System.out.println("   - Counting Sort lebih cepat dalam eksekusi");
-        }
-        System.out.println("   - Counting Sort melakukan lebih sedikit perbandingan");
-        System.out.println("   - Merge Sort lebih konsisten untuk berbagai jenis data");
-        System.out.println("   - Counting Sort lebih efisien untuk range nilai terbatas");
-    }
 
     /**
      * Menampilkan header aplikasi
      */
     private static void tampilkanHeader() {
-        System.out.println("=".repeat(70));
-        System.out.println(center("TUGAS PRAKTIK 2", 70));
-        System.out.println(center("STRUKTUR DATA", 70));
-        System.out.println(center("Implementasi Merge Sort dan Counting Sort", 70));
-        System.out.println(center("Pengurutan Descending (Terbesar ke Terkecil)", 70));
-        System.out.println("=".repeat(70));
+        UIUtil.tampilkanHeaderAplikasi(
+            "TUGAS PRAKTIK 3",
+            "STRUKTUR DATA",
+            "Implementasi DFS dan BFS untuk Pencarian Graf"
+        );
     }
 
     /**
      * Menampilkan footer aplikasi
      */
     private static void tampilkanFooter() {
-        System.out.println("\n" + "=".repeat(70));
-        System.out.println(center("Program Selesai", 70));
-        System.out.println(center("Terima Kasih!", 70));
-        System.out.println("=".repeat(70));
-    }
-
-    /**
-     * Memusatkan text dalam lebar tertentu
-     *
-     * @param text  Text yang akan dipusatkan
-     * @param width Lebar total
-     * @return Text yang sudah dipusatkan
-     */
-    private static String center(String text, int width) {
-        int padding = (width - text.length()) / 2;
-        return " ".repeat(Math.max(0, padding)) + text;
+        UIUtil.tampilkanFooter();
     }
 }
